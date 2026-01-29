@@ -34,12 +34,17 @@ export default async function SchoolPage({
 }) {
     const params = await searchParams
     const q = (params.q as string) || ""
+    const yearParam = params.year as string | undefined
+    const targetYear = yearParam ? parseInt(yearParam) : null
+
     const supabase = await createClient()
 
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) redirect("/login")
 
-    const { data: stats, error } = await supabase.rpc('get_school_data')
+    const { data: stats, error } = await supabase.rpc('get_school_data', {
+        target_year: targetYear
+    })
 
     if (error) {
         console.error("Error fetching stats:", error)
@@ -108,7 +113,7 @@ export default async function SchoolPage({
 
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                             {groupedStudents[className].map((student: any) => (
-                                <Link href={`/profile/${student.school_number}`} prefetch={false} key={student.id}>
+                                <Link href={`/profile/${student.user_year}/${student.school_number}`} prefetch={false} key={student.id}>
                                     <div className="group relative overflow-hidden rounded-2xl border border-white/50 dark:border-slate-700/50 bg-white/60 dark:bg-slate-900/60 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 p-4 h-full flex flex-col">
                                         <div className="flex items-center gap-4 mb-3">
                                             <div className={`h-12 w-12 rounded-2xl bg-gradient-to-br ${getAvatarColor(student.first_name)} flex items-center justify-center text-lg font-bold text-white shadow-md group-hover:scale-110 transition-transform`}>
@@ -155,7 +160,7 @@ export default async function SchoolPage({
                     </div>
                 ))}
 
-                {sortedClasses.length === 0 && (
+                {students.length === 0 && (
                     <div className="flex flex-col items-center justify-center py-16 text-center">
                         <div className="p-4 bg-slate-100 dark:bg-slate-800 rounded-full mb-4">
                             <Search className="h-8 w-8 text-slate-400" />
