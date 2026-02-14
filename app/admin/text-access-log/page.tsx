@@ -2,9 +2,12 @@ import { Metadata } from "next"
 import TextAccessLogClient from "./client"
 
 export const metadata: Metadata = {
-    title: "Metin Erişim Logları | Admin Paneli",
-    description: "Adminlerin metin içeriklerine erişim kayıtları.",
-}
+    title: "Metin Erişim Logları | Admin",
+    robots: {
+        index: false,
+        follow: false,
+    },
+};
 
 export default function TextAccessLogPage() {
     return (
