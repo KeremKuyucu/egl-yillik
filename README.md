@@ -1,41 +1,59 @@
 # 📚 EGL Yıllık 2026
 
-**EGL Yıllık**, Ertuğrulgazi Lisesi 2026 mezunları için tasarlanmış, anıları dijital dünyada ölümsüzleştiren premium bir yıllık platformudur. Geleneksel yıllık kültürünü modern bir dokunuşla geleceğe taşıyan bu sistem; anıların, etkileşimli anketlerin ve geleceğe bırakılan mektupların güvenle saklandığı dijital bir zaman kapsülü niteliğindedir.
+> [!NOTE]
+> **Proje Durumu: Arşivlendi / Yayından Kaldırıldı**  
+> Bu platform Ertuğrulgazi Lisesi 2026 mezunları için amacını tamamladığı için canlı site kapatılmıştır. Kaynak kod ve son veritabanı şeması (kullanıcı verisi olmadan) açık kaynak referans ve kendi dönemi için kurulum yapmak isteyenlere şablon olması amacıyla saklanmaktadır; aktif bakım yapılmamaktadır.
 
+**EGL Yıllık**, Bilecik Ertuğrulgazi Lisesi 2026 mezunları için geliştirilmiş dijital bir lise yıllığı platformudur. Anı yazma, anonim mesaj bırakma, sınıf içi anket oylamaları, fotoğraf galerisi ve geleceğe mektup özelliklerini tek bir web uygulamasında birleştirir.
+
+![Durum: Arşivlendi](https://img.shields.io/badge/Durum-Arşivlendi-lightgrey)
 ![Next.js 16](https://img.shields.io/badge/Next.js-16-black?logo=next.js)
 ![React 19](https://img.shields.io/badge/React-19-blue?logo=react)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)
 ![Supabase](https://img.shields.io/badge/Supabase-Database-green?logo=supabase)
 ![TailwindCSS v4](https://img.shields.io/badge/TailwindCSS-v4-38B2AC?logo=tailwind-css)
 
+## 📸 Ekran Görüntüleri
+
+| Ana Sayfa (Dashboard) | Sınıf Anketleri |
+| :---: | :---: |
+| ![Ana Sayfa](docs/screenshots/dashboard.png) | ![Sınıf Anketleri](docs/screenshots/surveys.png) |
+
+| Anonim Mesaj | Geleceğe Mektup |
+| :---: | :---: |
+| ![Anonim Mesaj](docs/screenshots/anonymous.png) | ![Geleceğe Mektup](docs/screenshots/future-me.png) |
+
+| Profil Sayfası | Giriş Ekranı |
+| :---: | :---: |
+| ![Profil Sayfası](docs/screenshots/profile.png) | ![Giriş Ekranı](docs/screenshots/login.png) |
+
+<sub>Ekran görüntüleri demo hesabı üzerinden alınmıştır; gerçek öğrenci verisi içermez.</sub>
+
 ## ✨ Özellikler
 
 ### 👤 Kullanıcı Deneyimi
-- **Kişiselleştirilmiş Dashboard**: Günlük selamlamalar, anlık istatistikler ve geri sayım sayaçları.
-- **Profil Sistemi**: Kullanıcıların unvanları (badge) ve aktivite durumları.
-- **Anı Kutusu**: 
+- **Kişiselleştirilmiş Dashboard**: Günlük selamlamalar, anlık istatistikler, görev ilerlemesi ve son teslim tarihi geri sayımı.
+- **Profil Sistemi**: Kullanıcı rozetleri (unvanlar), sınıf bilgisi ve aktivite özeti.
+- **Anı Kutusu**:
   - Arkadaşlarına açık veya **anonim** olarak anı yazma ve düzenleme.
-  - **Gizli Kasa**: Mezuniyet gününe kadar kilitli kalan, size yazılmış anılar.
-  - **Kendine Mektup**: Gelecekte açılmak üzere kendinize notlar bırakma özelliği.
+  - **Gizli Kasa**: Mezuniyet gününe kadar kilitli kalan, kullanıcıya yazılmış anılar.
+  - **Geleceğe Mektup**: Gelecekte açılmak üzere kendine not bırakma özelliği.
 - **Fotoğraf Galerisi**: Yıllıkta yer alacak anı fotoğraflarının paylaşıldığı ve incelendiği alan.
 
 ### 🗳️ Anket & Etkileşim
-- **Sınıf İçi Oylama**: "En komik", "En çalışkan" gibi kategorilerde oylama.
+- **Sınıf İçi Oylama**: "En Çalışkan", "En Yardımsever", "En Yaratıcı" gibi kategorilerde oylama.
 - **Öneri Sistemi**: Kullanıcıların yeni anket kategorileri önerebilmesi.
-- **Canlı İstatistikler**: Katılım oranları ve anket durumları.
+- **Canlı İstatistikler**: Katılım oranları ve anket ilerleme durumu.
 - **Geri Bildirim Sistemi**: Kullanıcıların soru, hata ve önerilerini doğrudan yönetime iletebilmesi.
 
 ### 🛡️ Yönetim & Güvenlik
 - **Rol Tabanlı Erişim Kontrolü (RBAC)**:
-   - Rol oluşturulabilip istenen yetki atanabiliyor.
-   - Alt yetkili üst yetkiyi düzenleyemez.
-   - Yetkisi olmayan biri o yetkiyi başkasına veremez.
-- **Kapsamlı Gözetim ve Loglama**: Anı görüntülemeleri, oy erişimleri ve kritik sistem işlemlerinin detaylı log kayıtları (`text-access-log`, `vote-access-log`, `logs`).
-- **Güvenlik**:
-  - Supabase Auth entegrasyonu.
-  - Row Level Security (RLS) ile veri güvenliği.
-  - Şifreli veri iletişimi.
-- **Güvenlik Kilitleri**: Kayıt olma veya mesaj yazma düzenleme gibi olaylar uzaktan kapatılabiliyor admin erişimi ile.
+  - Özel roller oluşturulabilir ve yetkiler atanabilir.
+  - Alt yetkili, kendi seviyesindeki veya üstündeki rolleri düzenleyemez.
+  - Yetkisi olmayan bir kullanıcı o yetkiyi başkasına veremez.
+- **Kapsamlı Gözetim ve Loglama**: Anı görüntülemeleri, oy erişimleri ve kritik sistem işlemlerinin detaylı kayıtları (`text-access-log`, `vote-access-log`, `logs`).
+- **Veri Güvenliği**: Supabase Auth entegrasyonu ve Row Level Security (RLS) politikaları.
+- **Uzaktan Güvenlik Kilitleri**: Kayıt olma, anı yazma veya düzenleme gibi işlemler yönetim panelinden anlık olarak kapatılabilir.
 
 ## 🛠️ Teknoloji Yığını
 
@@ -43,13 +61,61 @@
 - **Dil**: TypeScript
 - **UI Kütüphanesi**: React 19, Shadcn/ui, Radix UI
 - **Stil**: Tailwind CSS v4
-- **Veritabanı & Auth**: Supabase
+- **Veritabanı & Auth**: Supabase (PostgreSQL + Auth + Storage)
 - **E-posta Servisi**: Resend
 - **Dağıtım**: Vercel
 
-##  Lisans
+## 🚀 Kendi Kurulumun (Self-Host)
 
-Bu proje GPL lisansı ile lisanslanmıştır.
+Projeyi kendi okulun veya dönemin için çalıştırmak istersen aşağıdaki adımları izleyebilirsin:
+
+### 1. Depoyu Klonla ve Bağımlılıkları Kur
+
+```bash
+git clone https://github.com/KeremKuyucu/egl-yillik.git
+cd egl-yillik
+pnpm install
+```
+
+### 2. Veritabanı Şemasını Uygula
+
+Yeni bir [Supabase](https://supabase.com/) projesi oluşturduktan sonra projenin son veritabanı şemasını SQL Editor veya `psql` üzerinden yükle:
+
+- **Güncel tam şema (verisiz):** [`supabase/backup/11.12.2026-backup.sql`](supabase/backup/11.12.2026-backup.sql)
+- Alternatif olarak aşamalı geçişler [`supabase/migrations/`](supabase/migrations/) klasöründe yer almaktadır.
+
+> Şema dosyası yalnızca tabloları, fonksiyonları, tetikleyicileri ve RLS politikalarını içerir; hiçbir kişisel veri barındırmaz.
+
+### 3. Ortam Değişkenlerini Ayarla
+
+[`env.example`](env.example) dosyasını `.env.local` olarak kopyalayıp kendi anahtarlarını gir:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL="https://<proje-ref>.supabase.co"
+NEXT_PUBLIC_SUPABASE_ANON_KEY="<anon-key>"
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY="<publishable-key>"
+NEXT_PUBLIC_APP_URL="http://localhost:3000"
+
+SUPABASE_SERVICE_ROLE_KEY="<service-role-key>"
+
+UNSUB_SECRET="<rastgele-gizli-anahtar>"
+RESEND_API_KEY="<resend-api-key>"
+```
+
+### 4. Uygulamayı Başlat
+
+```bash
+# Geliştirme ortamı
+pnpm dev
+
+# Üretim derlemesi
+pnpm build
+pnpm start
+```
+
+## 📄 Lisans
+
+Bu proje [GNU General Public License v3.0](LICENSE) ile lisanslanmıştır.
 
 ---
 **Geliştirici**: [Kerem Kuyucu](https://github.com/KeremKuyucu)
